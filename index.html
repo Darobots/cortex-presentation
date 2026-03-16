@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cortex — персональный бизнес-ассистент</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --navy: #1a1a2e;
+            --navy-light: #16213e;
+            --navy-mid: #0f3460;
+            --blue: #0088cc;
+            --blue-light: #e8f4fd;
+            --green: #27ae60;
+            --green-light: #eafaf1;
+            --green-bg: #d5f5e3;
+            --red: #c0392b;
+            --red-light: #fdedec;
+            --red-bg: #fadbd8;
+            --grey-bg: #f8f9fa;
+            --grey-border: #e9ecef;
+            --text: #2c3e50;
+            --text-light: #6c757d;
+            --white: #ffffff;
+            --shadow: 0 4px 24px rgba(26, 26, 46, 0.08);
+            --shadow-lg: 0 8px 40px rgba(26, 26, 46, 0.12);
+            --radius: 16px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-size: 19px;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--white);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 40%, var(--navy-mid) 100%);
+            color: var(--white);
+            padding: 100px 24px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 30% 50%, rgba(0, 136, 204, 0.15) 0%, transparent 60%),
+                        radial-gradient(ellipse at 70% 50%, rgba(15, 52, 96, 0.2) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(0, 136, 204, 0.2);
+            border: 1px solid rgba(0, 136, 204, 0.4);
+            color: #7ec8e3;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 6px 20px;
+            border-radius: 100px;
+            margin-bottom: 32px;
+        }
+
+        .hero h1 {
+            font-size: clamp(52px, 8vw, 80px);
+            font-weight: 800;
+            letter-spacing: 6px;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #ffffff 0%, #a8d8ea 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(20px, 3vw, 26px);
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.5;
+        }
+
+        .hero-line {
+            width: 60px;
+            height: 3px;
+            background: var(--blue);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        /* ===== LAYOUT ===== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        section.alt {
+            background: var(--grey-bg);
+        }
+
+        .section-title {
+            font-size: clamp(28px, 4vw, 38px);
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+
+        .section-lead {
+            font-size: 20px;
+            color: var(--text-light);
+            max-width: 750px;
+            margin-bottom: 48px;
+            line-height: 1.7;
+        }
+
+        /* ===== INTRO ===== */
+        .intro-text {
+            font-size: 21px;
+            line-height: 1.8;
+            max-width: 800px;
+            color: var(--text);
+        }
+
+        .intro-text strong {
+            color: var(--navy);
+        }
+
+        .intro-highlight {
+            background: linear-gradient(135deg, var(--blue-light) 0%, #f0f8ff 100%);
+            border-left: 4px solid var(--blue);
+            padding: 24px 32px;
+            border-radius: 0 var(--radius) var(--radius) 0;
+            margin-top: 32px;
+            font-size: 20px;
+            color: var(--navy);
+            font-weight: 500;
+        }
+
+        /* ===== FEATURE CARDS ===== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 28px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 36px 32px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--grey-border);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 20px;
+            background: var(--blue-light);
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            font-size: 17px;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .feature-card ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 12px;
+        }
+
+        .feature-card ul li {
+            padding: 6px 0 6px 28px;
+            position: relative;
+            font-size: 17px;
+            color: var(--text);
+        }
+
+        .feature-card ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--green);
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        /* ===== SPEECH BUBBLE ===== */
+        .speech-bubble {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f3f9ff 100%);
+            border-radius: 20px 20px 20px 4px;
+            padding: 28px 32px;
+            margin: 32px 0;
+            position: relative;
+            max-width: 700px;
+            font-size: 19px;
+            font-style: italic;
+            color: var(--navy);
+            line-height: 1.7;
+            box-shadow: 0 2px 12px rgba(0, 136, 204, 0.08);
+        }
+
+        .speech-bubble::before {
+            content: '🎤';
+            position: absolute;
+            top: -14px;
+            left: 20px;
+            font-size: 24px;
+            font-style: normal;
+        }
+
+        .speech-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-style: normal;
+        }
+
+        /* ===== CLASSIFICATION LIST ===== */
+        .classify-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-top: 28px;
+        }
+
+        .classify-list li {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 20px 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 1px solid var(--grey-border);
+        }
+
+        .classify-list li strong {
+            color: var(--navy);
+            display: block;
+            margin-bottom: 4px;
+            font-size: 18px;
+        }
+
+        .classify-list li span {
+            font-size: 16px;
+            color: var(--text-light);
+        }
+
+        /* ===== TASK CATEGORIES ===== */
+        .task-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .task-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--white);
+            border: 1px solid var(--grey-border);
+            border-radius: 100px;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+        }
+
+        .task-tag .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .dot-red { background: #e74c3c; }
+        .dot-orange { background: #f39c12; }
+        .dot-blue { background: #3498db; }
+        .dot-green { background: #27ae60; }
+        .dot-grey { background: #95a5a6; }
+
+        /* ===== COMPARISON TABLE ===== */
+        .comparison {
+            display: grid;
+            gap: 16px;
+            margin-top: 40px;
+        }
+
+        .comparison-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            align-items: stretch;
+        }
+
+        .comparison-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 8px;
+        }
+
+        .comparison-header div {
+            font-size: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 12px 24px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .header-old {
+            background: var(--red-bg);
+            color: var(--red);
+        }
+
+        .header-new {
+            background: var(--green-bg);
+            color: var(--green);
+        }
+
+        .comp-old, .comp-new {
+            padding: 20px 24px;
+            border-radius: 12px;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .comp-old {
+            background: var(--red-light);
+            border-left: 4px solid var(--red);
+            color: #6b2020;
+        }
+
+        .comp-new {
+            background: var(--green-light);
+            border-left: 4px solid var(--green);
+            color: #1a5c32;
+        }
+
+        .comparison-note {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+            color: var(--white);
+            padding: 32px 36px;
+            border-radius: var(--radius);
+            margin-top: 32px;
+            font-size: 19px;
+            line-height: 1.7;
+        }
+
+        .comparison-note strong {
+            color: #7ec8e3;
+        }
+
+        /* ===== AUDIENCE CARDS ===== */
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .audience-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 32px 28px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--grey-border);
+        }
+
+        .audience-card .audience-emoji {
+            font-size: 40px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .audience-card h4 {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .audience-card p {
+            font-size: 16px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .audience-highlight {
+            background: linear-gradient(135deg, var(--blue-light) 0%, #f0f8ff 100%);
+            border: 2px solid var(--blue);
+            padding: 24px 32px;
+            border-radius: var(--radius);
+            text-align: center;
+            margin-top: 28px;
+            font-size: 19px;
+            color: var(--navy);
+            font-weight: 500;
+        }
+
+        /* ===== SECURITY ===== */
+        .security-box {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 36px 40px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--grey-border);
+            max-width: 700px;
+        }
+
+        .security-icon {
+            font-size: 48px;
+            flex-shrink: 0;
+        }
+
+        .security-box p {
+            font-size: 19px;
+            line-height: 1.7;
+            color: var(--text);
+        }
+
+        /* ===== BENEFITS SUMMARY ===== */
+        .benefits-section {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 40%, var(--navy-mid) 100%);
+            color: var(--white);
+            padding: 80px 0;
+        }
+
+        .benefits-title {
+            font-size: clamp(28px, 4vw, 38px);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 28px;
+        }
+
+        .benefit-item {
+            text-align: center;
+            padding: 24px 16px;
+        }
+
+        .benefit-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 20px;
+            background: rgba(0, 136, 204, 0.15);
+            border: 1px solid rgba(0, 136, 204, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 20px;
+        }
+
+        .benefit-item h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .benefit-item p {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.5;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--navy);
+            color: rgba(255, 255, 255, 0.5);
+            text-align: center;
+            padding: 32px 24px;
+            font-size: 15px;
+        }
+
+        .footer span {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 72px 20px 60px;
+            }
+
+            section {
+                padding: 56px 0;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-row {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-header {
+                grid-template-columns: 1fr;
+            }
+
+            .comp-old, .comp-new {
+                font-size: 16px;
+            }
+
+            .security-box {
+                flex-direction: column;
+                text-align: center;
+                padding: 28px 24px;
+            }
+
+            .benefits-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .audience-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .speech-bubble {
+                padding: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                font-size: 17px;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .classify-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Персональный ассистент</div>
+            <h1>CORTEX</h1>
+            <p class="hero-subtitle">Умный бизнес-помощник для управления задачами, расписанием и встречами &mdash; прямо в&nbsp;Telegram</p>
+            <div class="hero-line"></div>
+        </div>
+    </header>
+
+    <!-- WHAT IS CORTEX -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Что такое Cortex</h2>
+            <div class="intro-text">
+                <p>Cortex&nbsp;&mdash; это умный персональный помощник для управления задачами, расписанием и&nbsp;встречами. Он работает прямо в&nbsp;Telegram&nbsp;&mdash; мессенджере, которым вы&nbsp;уже пользуетесь каждый день.</p>
+                <div class="intro-highlight">
+                    <strong>Главная идея:</strong> вы просто говорите или пишете, что нужно сделать,&nbsp;&mdash; а&nbsp;система сама разбирается, классифицирует и&nbsp;напоминает. Никаких досок, карточек, сложных интерфейсов. Только диалог с&nbsp;ассистентом, который понимает русскую речь и&nbsp;контекст вашей работы.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="alt">
+        <div class="container">
+            <h2 class="section-title">Как это работает на практике</h2>
+            <p class="section-lead">Шесть ключевых возможностей, которые экономят время каждый день</p>
+
+            <div class="features-grid">
+
+                <!-- Voice input -->
+                <div class="feature-card" style="grid-column: 1 / -1;">
+                    <div class="feature-icon">🎙</div>
+                    <h3>Голосовой ввод задач</h3>
+                    <p>Записываете голосовое сообщение в&nbsp;Telegram&nbsp;&mdash; после звонка или по&nbsp;дороге на&nbsp;встречу. Говорите свободно, как секретарю:</p>
+                    <div class="speech-bubble">
+                        <span class="speech-label">Голосовое сообщение</span>
+                        &laquo;Нужно подготовить договор для Петрова до&nbsp;пятницы, это срочно. И&nbsp;ещё&nbsp;&mdash; напомни позвонить в&nbsp;банк по&nbsp;поводу кредитной линии. А, и&nbsp;закажи цветы жене на&nbsp;день рождения в&nbsp;четверг.&raquo;
+                    </div>
+                    <p>Cortex извлечёт из&nbsp;одного сообщения <strong>три отдельные задачи</strong>, расставит приоритеты и&nbsp;сроки. Не&nbsp;нужно заходить в&nbsp;приложение, создавать карточки, выбирать проекты. Просто сказали&nbsp;&mdash; и&nbsp;готово.</p>
+                </div>
+
+                <!-- Classification -->
+                <div class="feature-card">
+                    <div class="feature-icon">📨</div>
+                    <h3>Умная классификация</h3>
+                    <p>Отправьте что угодно: текст, голосовое, письмо, фото документа. Система сама определит тип:</p>
+                    <ul class="classify-list" style="display: block; margin-top: 16px;">
+                        <li style="background: none; padding: 6px 0; border: none; box-shadow: none;"><strong>Задача</strong> <span>&mdash; добавит в&nbsp;список дел с&nbsp;приоритетом</span></li>
+                        <li style="background: none; padding: 6px 0; border: none; box-shadow: none;"><strong>Событие</strong> <span>&mdash; создаст запись в&nbsp;календаре</span></li>
+                        <li style="background: none; padding: 6px 0; border: none; box-shadow: none;"><strong>Заметка</strong> <span>&mdash; сохранит в&nbsp;базу знаний</span></li>
+                        <li style="background: none; padding: 6px 0; border: none; box-shadow: none;"><strong>Вопрос</strong> <span>&mdash; ответит с&nbsp;учётом контекста</span></li>
+                    </ul>
+                </div>
+
+                <!-- Task management -->
+                <div class="feature-card">
+                    <div class="feature-icon">📋</div>
+                    <h3>Управление задачами</h3>
+                    <p>Единая система с&nbsp;удобным разделением:</p>
+                    <div class="task-categories" style="flex-direction: column; gap: 8px; margin-top: 16px;">
+                        <span class="task-tag"><span class="dot dot-grey"></span> Бэклог &mdash; на потом</span>
+                        <span class="task-tag"><span class="dot dot-blue"></span> Задачи на сегодня</span>
+                        <span class="task-tag"><span class="dot dot-red"></span> Высокий приоритет</span>
+                        <span class="task-tag"><span class="dot dot-green"></span> По проектам</span>
+                        <span class="task-tag"><span class="dot dot-orange"></span> Просроченные</span>
+                    </div>
+                </div>
+
+                <!-- Calendar -->
+                <div class="feature-card">
+                    <div class="feature-icon">📅</div>
+                    <h3>Календарь</h3>
+                    <p>Подключён к&nbsp;Google Calendar. Голосом можно:</p>
+                    <ul>
+                        <li>Создать встречу: &laquo;Встреча с&nbsp;Ивановым во&nbsp;вторник в&nbsp;14:00&raquo;</li>
+                        <li>Проверить расписание: &laquo;Что у&nbsp;меня завтра?&raquo;</li>
+                        <li>Узнать о&nbsp;конфликтах &mdash; система предупредит</li>
+                    </ul>
+                </div>
+
+                <!-- Meetings -->
+                <div class="feature-card">
+                    <div class="feature-icon">🤝</div>
+                    <h3>Работа со встречами</h3>
+                    <p>После совещания Cortex автоматически:</p>
+                    <ul>
+                        <li>Создаёт краткое резюме встречи</li>
+                        <li>Выделяет ключевые решения</li>
+                        <li>Формирует задачи по&nbsp;итогам</li>
+                        <li>Отмечает, кому перезвонить</li>
+                    </ul>
+                    <p style="margin-top: 12px; font-size: 16px; color: var(--text-light);">Спустя неделю спросите: &laquo;Что решили по&nbsp;поставкам с&nbsp;Петровым?&raquo;&nbsp;&mdash; и&nbsp;получите точный ответ.</p>
+                </div>
+
+                <!-- Digests -->
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Сводки и отчёты</h3>
+                    <p><strong>Утром</strong>&nbsp;&mdash; дайджест: задачи, расписание, просроченные дела, рекомендации.</p>
+                    <p style="margin-top: 8px;"><strong>Вечером</strong>&nbsp;&mdash; итоги дня: что сделано, что осталось, план на&nbsp;завтра.</p>
+                    <p style="margin-top: 8px;"><strong>Еженедельно</strong>&nbsp;&mdash; статистика: сколько задач создано, закрыто, какие проекты буксуют.</p>
+                </div>
+
+                <!-- Strategy -->
+                <div class="feature-card">
+                    <div class="feature-icon">🧭</div>
+                    <h3>Стратегический советник</h3>
+                    <p>Cortex анализирует, на что уходит время, и&nbsp;предупреждает:</p>
+                    <ul>
+                        <li>Важный проект забыт или получает мало внимания</li>
+                        <li>Второстепенные дела вытесняют приоритетные</li>
+                        <li>Копятся просроченные задачи</li>
+                    </ul>
+                    <p style="margin-top: 12px; font-weight: 600; color: var(--navy);">Это не просто список дел&nbsp;&mdash; это помощник, который видит картину целиком.</p>
+                </div>
+
+                <!-- Knowledge base -->
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3>База знаний</h3>
+                    <p>Заметки, ссылки, идеи&nbsp;&mdash; всё в&nbsp;структурированной базе. Скажите:</p>
+                    <div class="speech-bubble" style="margin: 16px 0 0;">
+                        <span class="speech-label">Голосовое сообщение</span>
+                        &laquo;Запиши идею: предложить Сидорову совместный проект по&nbsp;логистике.&raquo;
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPARISON -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Что это заменяет</h2>
+            <p class="section-lead">Cortex объединяет функции нескольких инструментов в&nbsp;одном окне Telegram</p>
+
+            <div class="comparison">
+                <div class="comparison-header">
+                    <div class="header-old">Сейчас</div>
+                    <div class="header-new">С Cortex</div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comp-old">Trello / Todoist &mdash; нужно открывать, создавать карточки, перетаскивать, расставлять метки</div>
+                    <div class="comp-new">Сказали голосом в&nbsp;Telegram &mdash; задача создана</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comp-old">Google Calendar &mdash; нужно открывать, выбирать время, заполнять поля</div>
+                    <div class="comp-new">&laquo;Встреча с&nbsp;Петровым в&nbsp;среду в&nbsp;10&raquo; &mdash; готово</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comp-old">Секретарь-референт &mdash; напоминает о&nbsp;встречах, ведёт протоколы, сортирует входящие</div>
+                    <div class="comp-new">Cortex делает то&nbsp;же самое, но&nbsp;работает 24/7 и&nbsp;ничего не&nbsp;забывает</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comp-old">Ежедневник &mdash; записываете задачи, перечёркиваете, переносите</div>
+                    <div class="comp-new">Автоматические сводки утром и&nbsp;вечером</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comp-old">Notion / заметки &mdash; нужно структурировать, создавать страницы</div>
+                    <div class="comp-new">Просто отправьте сообщение &mdash; система разберётся</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comp-old">5 разных приложений &mdash; переключение между задачами, календарём, заметками</div>
+                    <div class="comp-new">Всё в&nbsp;одном окне Telegram</div>
+                </div>
+            </div>
+
+            <div class="comparison-note">
+                <strong>Главное отличие:</strong> Cortex&nbsp;&mdash; активный помощник. Trello и&nbsp;Todoist ждут, пока вы&nbsp;к&nbsp;ним зайдёте. Cortex сам приходит с&nbsp;утренней сводкой, предупреждает о&nbsp;просроченном, напоминает о&nbsp;забытом. Он&nbsp;работает как толковый ассистент, а&nbsp;не&nbsp;как пустая таблица.
+            </div>
+        </div>
+    </section>
+
+    <!-- AUDIENCE -->
+    <section class="alt">
+        <div class="container">
+            <h2 class="section-title">Для кого это</h2>
+
+            <div class="audience-grid">
+                <div class="audience-card">
+                    <span class="audience-emoji">👔</span>
+                    <h4>Руководители</h4>
+                    <p>Кто ведёт несколько проектов одновременно и&nbsp;не&nbsp;хочет терять контроль</p>
+                </div>
+                <div class="audience-card">
+                    <span class="audience-emoji">🚀</span>
+                    <h4>Предприниматели</h4>
+                    <p>Кому нужен порядок в&nbsp;делах, но&nbsp;нет штатного секретаря</p>
+                </div>
+                <div class="audience-card">
+                    <span class="audience-emoji">📈</span>
+                    <h4>Топ-менеджеры</h4>
+                    <p>Кто проводит много встреч и&nbsp;хочет, чтобы решения не&nbsp;терялись</p>
+                </div>
+                <div class="audience-card">
+                    <span class="audience-emoji">⏱</span>
+                    <h4>Занятые люди</h4>
+                    <p>Все, кто ценит своё время и&nbsp;привык решать вопросы голосом</p>
+                </div>
+            </div>
+
+            <div class="audience-highlight">
+                Cortex особенно полезен тем, кто привык решать вопросы голосом.
+            </div>
+        </div>
+    </section>
+
+    <!-- SECURITY -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Безопасность</h2>
+            <div class="security-box">
+                <span class="security-icon">🔒</span>
+                <p>Все данные хранятся на&nbsp;<strong>вашем собственном сервере</strong>. Информация не&nbsp;уходит в&nbsp;чужие облачные хранилища. Вы&nbsp;контролируете свои данные полностью.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFITS SUMMARY -->
+    <section class="benefits-section">
+        <div class="container">
+            <h2 class="benefits-title">Cortex &mdash; это</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon">⚡</div>
+                    <h4>Экономия времени</h4>
+                    <p>Голосовой ввод вместо ручного заполнения форм</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🔔</div>
+                    <h4>Ничего не забудете</h4>
+                    <p>Ежедневные сводки, напоминания, контроль сроков</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">📝</div>
+                    <h4>Решения сохранены</h4>
+                    <p>Протоколы встреч и&nbsp;задачи по&nbsp;итогам</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🎯</div>
+                    <h4>Картина целиком</h4>
+                    <p>Стратегические рекомендации и&nbsp;статистика по&nbsp;проектам</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">💬</div>
+                    <h4>Уже в Telegram</h4>
+                    <p>Работает там, где вы&nbsp;уже есть&nbsp;&mdash; ничего нового устанавливать не&nbsp;нужно</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        Cortex <span>&bull;</span> 2026
+    </footer>
+
+</body>
+</html>
